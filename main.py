@@ -12,7 +12,7 @@ load_dotenv()
 
 
 if os.getenv("GOOGLE_API_KEY"):
-    
+  
     Settings.llm = GoogleGenAI(model="models/gemini-2.0-flash")
     Settings.embed_model = GoogleGenAIEmbedding(model_name="models/text-embedding-004")
 
@@ -28,7 +28,7 @@ inngest_client = inngest.Inngest(
     trigger=inngest.TriggerEvent(event="rag/ingest-pdf")
 )
 async def rag_ingest_pdf(ctx: inngest.Context):
-    
+
     return {"status": "received", "event": ctx.event.name}
 
 app = FastAPI()
@@ -42,4 +42,4 @@ async def root():
     }
 
 
- inngest.fast_api.serve(app, inngest_client, [rag_ingest_pdf])
+inngest.fast_api.serve(app, inngest_client, [rag_ingest_pdf])

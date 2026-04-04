@@ -55,3 +55,6 @@ uv sync
 - **Environment:** Use a `.env` file for all secrets and configuration.
 - **Modularity:** Keep RAG logic, API routes, and UI components in separate modules or directories (e.g., `src/rag`, `src/api`, `src/ui`).
 - **Testing:** Use `pytest` for unit and integration tests. (TODO: Add testing directory)
+
+
+To resume this session: gemini --resume 87b4b289-a2d5-4fc8-b39f-987f9d405c5d   

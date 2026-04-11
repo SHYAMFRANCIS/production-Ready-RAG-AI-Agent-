@@ -1,15 +1,15 @@
 [project]
 name = "production-ready-rag-ai-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "Production-Ready RAG AI Agent using FastAPI, LlamaIndex, Inngest, Qdrant, and Ollama"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.135.3",
     "inngest>=0.5.18",
     "llama-index-core>=0.14.20",
-    "llama-index-embeddings-google-genai>=0.5.0",
-    "llama-index-llms-google-genai>=0.9.1",
+    "llama-index-embeddings-ollama>=0.4.0",
+    "llama-index-llms-ollama>=0.4.0",
     "llama-index-readers-file>=0.6.0",
     "python-dotenv>=1.2.2",
     "qdrant-client>=1.17.1",

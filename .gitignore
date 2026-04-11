@@ -9,3 +9,11 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# Agent instructions
+OLLAMA.md
+AGENTS.md
+
+# Uploaded files
+uploads/
+qdrant_storage/

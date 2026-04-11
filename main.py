@@ -98,25 +98,35 @@ async def root():
     }
 
 
+from pydantic import BaseModel
+
+
+class QueryRequest(BaseModel):
+    query: str
+    top_k: int = 5
+    conversation_id: Optional[str] = None
+
+
+class IngestRequest(BaseModel):
+    file_path: str
+    metadata: Optional[dict] = None
+
+
 @app.post("/ingest")
-async def ingest_endpoint(file_path: str, metadata: Optional[dict] = None):
-    result = await ingest_document(file_path, metadata)
+async def ingest_endpoint(request: IngestRequest):
+    result = await ingest_document(request.file_path, request.metadata)
     return result
 
 
 @app.post("/query")
-async def query_endpoint(
-    query: str,
-    top_k: int = 5,
-    conversation_id: Optional[str] = None,
-):
+async def query_endpoint(request: QueryRequest):
     from llama_index.core import Settings
 
     llm = Settings.llm
     store = get_qdrant_store()
 
-    query_embedding = await embed_single_text(query)
-    results = store.search(query_embedding, limit=top_k)
+    query_embedding = await embed_single_text(request.query)
+    results = store.search(query_embedding, limit=request.top_k)
 
     if not results:
         return {"answer": "No relevant documents found.", "sources": []}
@@ -150,18 +160,14 @@ Answer:"""
 
 
 @app.post("/query/stream")
-async def query_stream_endpoint(
-    query: str,
-    top_k: int = 5,
-    conversation_id: Optional[str] = None,
-):
+async def query_stream_endpoint(request: QueryRequest):
     from llama_index.core import Settings
 
     llm = Settings.llm
     store = get_qdrant_store()
 
-    query_embedding = await embed_single_text(query)
-    results = store.search(query_embedding, limit=top_k)
+    query_embedding = await embed_single_text(request.query)
+    results = store.search(query_embedding, limit=request.top_k)
 
     if not results:
         return {"answer": "No relevant documents found.", "sources": []}
@@ -175,7 +181,7 @@ async def query_stream_endpoint(
 Context:
 {context}
 
-Question: {query}
+Question: {request.query}
 
 Answer:"""
 

@@ -68,11 +68,11 @@ class QdrantStore:
         limit: int = 5,
         filter_conditions: Optional[dict] = None,
     ) -> list[dict]:
-        results = self.client.search(
+        results = self.client.query_points(
             collection_name=self.collection_name,
-            query_vector=query_vector,
+            query=query_vector,
             limit=limit,
-            query_filter=filter_conditions,
+            with_payload=True,
         )
 
         return [
@@ -82,7 +82,7 @@ class QdrantStore:
                 "text": result.payload.get("text"),
                 "metadata": result.payload.get("metadata", {}),
             }
-            for result in results
+            for result in results.points
         ]
 
 

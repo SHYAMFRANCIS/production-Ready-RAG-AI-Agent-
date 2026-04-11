@@ -26,7 +26,9 @@ def save_uploaded_file(uploaded_file) -> str:
 
 
 def ingest_document(file_path: str, metadata: dict = None):
-    response = requests.post(f"{API_URL}/ingest", params={"file_path": file_path})
+    response = requests.post(
+        f"{API_URL}/ingest", json={"file_path": file_path, "metadata": metadata}
+    )
     response.raise_for_status()
     return response.json()
 
